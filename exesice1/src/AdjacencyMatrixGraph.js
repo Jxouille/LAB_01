@@ -1,8 +1,6 @@
  
+//Node of an adjacency linked list (course: Vertex record { val, next }).
 
-/**
- * Node of an adjacency linked list (course: Vertex record { val, next }).
- */
 class FriendNode {
   constructor(val, next = null) {
     this.val = val;   // id of the friend
@@ -14,12 +12,12 @@ class FriendNode {
  * Undirected, unweighted social graph stored as adjacency linked lists.
  *
  * heads[u] points to the head of a singly linked list containing every friend
- * of u, kept in ascending order of ids (as in the lecture). Each friendship
- * u-v is stored twice: v in the list of u and u in the list of v.
+ * of u, kept in ascending order of ids. Each friendship u-v is stored twice: 
+ * v in the list of u and u in the list of v.
  */
 class AdjacencyListGraph {
   /**
-   * @param {number} n number of users (non-negative integer)
+   * @param {number} n number of users
    */
   constructor(n) {
     if (!Number.isInteger(n) || n < 0) {
@@ -37,7 +35,7 @@ class AdjacencyListGraph {
   }
 
   /**
-   * Inserts v in the sorted list of u. O(deg(u)).
+   * Inserts v in the sorted list of u. 
    * @returns {boolean} false if v was already present
    */
   _insertSorted(u, v) {
@@ -55,7 +53,7 @@ class AdjacencyListGraph {
   }
 
   /**
-   * Unlinks v from the sorted list of u. O(deg(u)).
+   * Unlinks v from the sorted list of u. 
    * @returns {boolean} false if v was not in the list
    */
   _removeFromList(u, v) {
@@ -71,18 +69,17 @@ class AdjacencyListGraph {
     return true;
   }
 
-  /** O(deg(u) + deg(v)) because of the sorted insertion / duplicate check. */
+  // Duplicate check. 
   add_friendship(u, v) {
     this._checkUser(u);
     this._checkUser(v);
     if (u === v) return false;
-    if (!this._insertSorted(u, v)) return false; // already friends
+    if (!this._insertSorted(u, v)) return false; 
     this._insertSorted(v, u);
     this.num_edges += 1;
     return true;
   }
 
-  /** O(deg(u) + deg(v)) */
   remove_friendship(u, v) {
     this._checkUser(u);
     this._checkUser(v);
@@ -93,7 +90,6 @@ class AdjacencyListGraph {
     return true;
   }
 
-  /** O(deg(u)): walks the sorted list of u, stops as soon as val >= v. */
   are_friends(u, v) {
     this._checkUser(u);
     this._checkUser(v);
@@ -104,7 +100,6 @@ class AdjacencyListGraph {
     return cur !== null && cur.val === v;
   }
 
-  /** O(deg(u)) */
   get_friends(u) {
     this._checkUser(u);
     const friends = [];
@@ -116,7 +111,6 @@ class AdjacencyListGraph {
     return friends;
   }
 
-  /** O(deg(u)) */
   get_degree(u) {
     this._checkUser(u);
     let degree = 0;

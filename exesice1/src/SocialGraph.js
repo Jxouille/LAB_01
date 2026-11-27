@@ -45,13 +45,13 @@ class SocialGraph {
   graph_density(rep = 'list') { return properties.graph_density(this._pick(rep)); }
   degree_distribution(rep = 'list') { return properties.degree_distribution(this._pick(rep)); }
 
-  /** Rebuilds the list representation from the matrix one. */
+  // Rebuilds the list representation from the matrix one.
   matrix_to_list() {
     this.listGraph = matrix_to_list(this.matrixGraph);
     return this.listGraph;
   }
 
-  /** Rebuilds the matrix representation from the list one. */
+  // Rebuilds the matrix representation from the list one.
   list_to_matrix() {
     this.matrixGraph = list_to_matrix(this.listGraph);
     return this.matrixGraph;
