@@ -1,7 +1,49 @@
 ### Repartion of exercise 
 
-- exercice 1 : Maéva Roncey 
+- exercice 1 : Maéva Roncey
 - exercice 2 : Axel Steinhart
+- exercice 3 : Charles Rauséo
+
+## Exercise 1 – Graph Representations for Social Networks
+
+A social network is modelled as an **undirected, unweighted simple graph**:
+users are vertices (ids `0 .. n-1`) and friendships are edges.
+The `SocialGraph` structure keeps **two internal representations** in sync:
+
+| Representation | File | Storage |
+| --- | --- | --- |
+| Adjacency matrix | `Exercise1/src/AdjacencyMatrixGraph.js` | `n × n` array of 0/1, symmetric, diagonal = 0 |
+| Adjacency linked lists | `Exercise1/src/AdjacencyListGraph.js` | array of `n` heads, each pointing to a linked list of friends sorted in ascending order |
+
+### Implemented operations
+
+| Operation | Matrix | List |
+| --- | --- | --- |
+| `add_friendship(u, v)` | O(1) | O(deg(u) + deg(v)) (sorted insert + duplicate check) |
+| `remove_friendship(u, v)` | O(1) | O(deg(u) + deg(v)) |
+| `are_friends(u, v)` | O(1) | O(deg(u)) |
+| `get_friends(u)` | O(V) | O(deg(u)) |
+| `get_degree(u)` | O(V) | O(deg(u)) |
+| `get_num_users()` | O(1) | O(1) |
+| `get_num_edges()` | O(1) (counter) | O(1) (counter) |
+
+**Graph properties** (`Exercise1/src/graphProperties.js`, work on both representations):
+
+- `is_complete_graph()` – true if `|E| = n(n-1)/2` – O(1)
+- `graph_density()` – `2|E| / (|V|(|V|-1))`, returns 0 when `|V| < 2` – O(1)
+- `degree_distribution()` – `{ degree: number of users }` – O(V²) matrix / O(V + E) list
+
+**Conversions** (`Exercise1/src/conversions.js`):
+
+- `matrix_to_list()` – O(V²), rows read right-to-left with head insertion so lists are sorted for free
+- `list_to_matrix()` – O(V²) allocation + O(V + E) traversal
+
+### Design choices
+
+- Self-friendship (`u = v`) and duplicate friendships are rejected (`return false`), so the graph stays simple.
+- Invalid user ids (negative, `≥ n`, non-integer) throw a `RangeError`.
+- The number of edges is stored in a counter updated by add/remove, so `get_num_edges()` is O(1).
+- In `SocialGraph`, every write goes to both representations; reads take an optional `rep` argument (`'matrix'` or `'list'`, default `'list'`).
 - exercice 3 : Charles Rauséo 
 
 ## Exercise 1 – Graph Representations for Social Networks
