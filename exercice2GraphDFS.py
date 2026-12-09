@@ -1,14 +1,9 @@
-"""Parcours en profondeur (DFS) sur un graphe social non orienté."""
-
 import sys
-
 
 class SocialGraphDFS:
     def __init__(self, num_users):
         self.num_users = num_users
         self.adj = [[] for _ in range(num_users)]
-
-    # --- Utilitaires du graphe (supposés par le pseudo-code) ---
 
     def add_friendship(self, u, v):
         """Ajoute une amitié (arête non orientée) entre u et v."""
@@ -22,8 +17,6 @@ class SocialGraphDFS:
 
     def get_degree(self, user):
         return len(self.adj[user])
-
-    # --- DFS ---
 
     def dfs_recursive(self, start_user, visited=None, order=None):
         if visited is None:
@@ -52,8 +45,6 @@ class SocialGraphDFS:
                         stack.append(neighbor)
         return order
 
-    # --- Composantes connexes ---
-
     def find_connected_components(self):
         visited = set()
         components = []
@@ -69,8 +60,6 @@ class SocialGraphDFS:
 
     def is_connected(self):
         return len(self.find_connected_components()) == 1
-
-    # --- Chemins ---
 
     def has_path(self, start_user, target_user):
         visited = set()
@@ -114,8 +103,6 @@ class SocialGraphDFS:
             curr = parent.get(curr)  # None pour start_user
         path.reverse()
         return path
-
-    # --- Statistiques ---
 
     def get_connected_components_sizes(self):
         return [len(comp) for comp in self.find_connected_components()]
