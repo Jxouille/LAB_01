@@ -21,8 +21,10 @@ def draw_sierpinski(canvas, x, y, size, depth):
     count += draw_sierpinski(canvas, x + size / 4, y + height / 2, size / 2, depth - 1)  
     return count
 
-''''
-n = draw_sierpinski(plt, 0, 0, 1, 1)
+
+# draw_sierpinski(plt, 0, 0, 1, 5) 243 triangles  3^5
+'''
+n = draw_sierpinski(plt, 0, 0, 1, 5)
 print("Nombre de triangles :", n)
 plt.gca().set_aspect('equal')
 plt.show()
@@ -39,7 +41,13 @@ def draw_tree(canvas, x, y, length, angle, depth):
     count += draw_tree(canvas, x_end, y_end, length * 0.7, angle - math.pi / 6, depth - 1)
     return count
 
+
+ # draw_tree(plt, 0, 0, 1, math.pi / 2, 8)  2^8 - 1 = 255 branches
+'''
 m = draw_tree(plt, 0, 0, 1, math.pi / 2, 8)
 print("Nombre de branches :", m)
 plt.gca().set_aspect('equal')
 plt.show()
+'''
+
+def fractal
