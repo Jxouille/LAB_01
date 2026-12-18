@@ -50,4 +50,39 @@ plt.gca().set_aspect('equal')
 plt.show()
 '''
 
-def fractal
+def fractal_dimension(fractal_image, box_sizes):
+    X = []
+    Y = []
+
+    for s in box_sizes:
+        N = 0
+        for i in range(0, fractal_image.shape[0], s):
+            for j in range(0, fractal_image.shape[1], s):
+                if fractal_image[i:i + s, j:j + s].any():
+                    N += 1
+        if N > 0:
+            X.append(math.log(1 / s))
+            Y.append(math.log(N))
+
+    mx = sum(X) / len(X)
+    my = sum(Y) / len(Y)
+    num = 0
+    den = 0
+    for k in range(len(X)):
+        num += (X[k] - mx) * (Y[k] - my)
+        den += (X[k] - mx) ** 2
+
+    return num / den
+
+
+# fractal_dimension sur Sierpinski ≈ 1.58 (log3/log2)
+'''
+fig, ax = plt.subplots(figsize=(5.12, 5.12), dpi=100)
+ax.set_aspect('equal')
+ax.axis('off')
+draw_sierpinski(ax, 0, 0, 1, 6)
+fig.canvas.draw()
+image = np.asarray(fig.canvas.buffer_rgba())[:, :, :3].mean(axis=2) < 128
+print("Dimension fractale :", fractal_dimension(image, [2, 4, 8, 16, 32, 64]))
+plt.show()
+'''
